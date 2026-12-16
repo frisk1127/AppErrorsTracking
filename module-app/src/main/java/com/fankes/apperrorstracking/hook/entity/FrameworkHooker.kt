@@ -33,7 +33,6 @@ import android.os.Bundle
 import android.os.Message
 import android.os.SystemClock
 import android.util.ArrayMap
-import android.util.Log
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.fankes.apperrorstracking.R
@@ -513,8 +512,6 @@ object FrameworkHooker : YukiBaseHooker() {
             }?.hook()?.after {
                 /** 当前实例 */
                 val context = hostApplication ?: firstFieldOrNull { name = "mContext" }?.of(instance)?.get<Context>() ?: return@after
-
-                Log.d("hello", "handleAppCrashInActivityController-v3: ${arg(1).get<ApplicationErrorReport.CrashInfo?>()}")
 
                 /** 当前进程信息 */
                 val proc = firstArg().get() ?: return@after YLog.warn("Received but got null ProcessRecord")

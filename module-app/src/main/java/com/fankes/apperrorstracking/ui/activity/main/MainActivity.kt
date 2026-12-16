@@ -36,7 +36,6 @@ import com.fankes.apperrorstracking.ui.activity.errors.AppErrorsMutedActivity
 import com.fankes.apperrorstracking.ui.activity.errors.AppErrorsRecordActivity
 import com.fankes.apperrorstracking.utils.factory.hideOrShowLauncherIcon
 import com.fankes.apperrorstracking.utils.factory.isLauncherIconShowing
-import com.fankes.apperrorstracking.utils.factory.isSystemLanguageSimplifiedChinese
 import com.fankes.apperrorstracking.utils.factory.navigate
 import com.fankes.apperrorstracking.utils.factory.openBrowser
 import com.fankes.apperrorstracking.utils.factory.showDialog
@@ -45,9 +44,7 @@ import com.fankes.apperrorstracking.utils.tool.AppAnalyticsTool
 import com.fankes.apperrorstracking.utils.tool.AppAnalyticsTool.bindAppAnalytics
 import com.fankes.apperrorstracking.utils.tool.FrameworkTool
 import com.fankes.apperrorstracking.utils.tool.GithubReleaseTool
-import com.fankes.projectpromote.ProjectPromote
 import com.highcapable.betterandroid.ui.extension.component.runDelayed
-import com.highcapable.betterandroid.ui.extension.view.isUnderline
 import com.highcapable.yukihookapi.YukiHook
 import com.highcapable.yukihookapi.runtime.YukiHookRuntime
 import kotlinx.coroutines.Job
@@ -85,8 +82,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                 setOnClickListener { function() }
             }
         }
-        // 推广、恰饭
-        if (available && YukiHook.Status.isModuleActive) ProjectPromote.show(activity = this, ModuleVersion.toString())
         // 显示开发者提示
         if (ConfigData.isShowDeveloperNotice)
             showDialog {
@@ -142,13 +137,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         // 重启按钮点击事件
         binding.titleRestartIcon.setOnClickListener { FrameworkTool.restartSystem(context = this) }
         // 项目地址按钮点击事件
-        binding.titleGithubIcon.setOnClickListener { openBrowser(url = "https://github.com/KitsunePie/AppErrorsTracking") }
-        // 恰饭！
-        binding.paymentFollowingZhCnItem.isVisible = isSystemLanguageSimplifiedChinese
-        binding.linkWithFollowMe.isUnderline = true
-        binding.linkWithFollowMe.setOnClickListener {
-            openBrowser(url = "https://www.coolapk.com/u/876977", packageName = "com.coolapk.market")
-        }
+        binding.titleGithubIcon.setOnClickListener { openBrowser(url = "https://github.com/frisk1127/AppErrorsTracking") }
         // 设置桌面图标显示隐藏
         binding.hideIconInLauncherSwitch.isChecked = isLauncherIconShowing.not()
         binding.hideIconInLauncherSwitch.setOnCheckedChangeListener { btn, b ->
