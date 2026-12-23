@@ -2,7 +2,6 @@
 agp = "9.5.3"
 kotlin = "2.5.0"
 ksp = "2.3.12"
-project-promote = "1.0.2"
 libxposed-api = "102.0.0"
 xposed-framework-api = "82"
 yukihook-bom = "1.5.2"
@@ -33,7 +32,6 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 [libraries]
-project-promote = { group = "com.fankes.projectpromote", name = "project-promote", version.ref = "project-promote" }
 libxposed-api = { module = "io.github.libxposed:api", version.ref = "libxposed-api" }
 xposed-framework-api = { module = "de.robv.android.xposed:api", version.ref = "xposed-framework-api" }
 yukihook-bom = { group = "com.highcapable.yukihookapi", name = "yukihook-bom", version.ref = "yukihook-bom" }

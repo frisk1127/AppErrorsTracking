@@ -92,7 +92,6 @@ dependencies {
     implementation(libs.betterandroid.system.extension)
     implementation(libs.betterandroid.ui.component)
     implementation(libs.betterandroid.ui.component.adapter)
-    implementation(libs.project.promote)
     implementation(libs.libsu)
     implementation(libs.drawabletoolbox)
     implementation(libs.kotlinx.serialization.json)

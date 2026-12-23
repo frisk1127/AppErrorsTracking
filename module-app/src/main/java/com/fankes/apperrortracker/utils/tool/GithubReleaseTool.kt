@@ -45,10 +45,10 @@ import java.util.Locale
 object GithubReleaseTool {
 
     /** 仓库作者 */
-    private const val REPO_AUTHOR = "KitsunePie"
+    private const val REPO_AUTHOR = "frisk1127"
 
     /** 仓库名称 */
-    private const val REPO_NAME = "AppErrorTracker"
+    private const val REPO_NAME = "AppErrorsTracking"
 
     /**
      * 获取最新版本信息
@@ -79,7 +79,7 @@ object GithubReleaseTool {
                             confirmButton(context.getString(R.string.update_now)) { context.openBrowser(htmlUrl) }
                             cancelButton()
                         }
-                        if (name != version) context.hostActivity?.runOnUiThread {
+                        if (isNewerVersion(name, version)) context.hostActivity?.runOnUiThread {
                             showUpdate()
                             result(name) { showUpdate() }
                         }
@@ -88,6 +88,18 @@ object GithubReleaseTool {
             }.getOrNull().let {}
         })
     }.getOrNull().let {}
+
+    private fun isNewerVersion(remote: String, current: String): Boolean {
+        val remoteParts = remote.trim().removePrefix("v").removePrefix("V").split(".")
+        val currentParts = current.trim().removePrefix("v").removePrefix("V").split(".")
+        val maxLen = maxOf(remoteParts.size, currentParts.size)
+        for (i in 0 until maxLen) {
+            val r = remoteParts.getOrNull(i)?.takeWhile { it.isDigit() }?.toIntOrNull() ?: 0
+            val c = currentParts.getOrNull(i)?.takeWhile { it.isDigit() }?.toIntOrNull() ?: 0
+            if (r != c) return r > c
+        }
+        return false
+    }
 
     /**
      * 格式化时间为本地时区

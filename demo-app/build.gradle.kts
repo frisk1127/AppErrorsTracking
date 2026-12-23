@@ -68,7 +68,6 @@ androidComponents {
 }
 
 dependencies {
-    implementation(libs.project.promote)
     implementation(platform(libs.kavaref.bom))
     implementation(libs.kavaref.core)
     implementation(libs.kavaref.android)

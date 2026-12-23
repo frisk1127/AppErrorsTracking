@@ -63,7 +63,6 @@ import com.fankes.apperrortracker.utils.factory.toast
 import com.fankes.apperrortracker.utils.tool.FrameworkTool
 import com.fankes.apperrortracker.utils.tool.GithubReleaseTool
 import com.fankes.apperrortracker.wrapper.BuildConfigWrapper
-import com.fankes.projectpromote.ProjectPromote
 import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
 import com.highcapable.betterandroid.ui.component.adapter.factory.bindAdapter
 import com.highcapable.betterandroid.ui.component.adapter.viewholder.delegate.base.ViewHolderDelegate
@@ -148,10 +147,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         // Application 启动时框架服务还未连接，这时读到的应用配置是空的，需要在连接后重新读取
         AppErrorConfigData.refresh()
         refreshTemplateSummary()
-        // 推广、恰饭
-        if (available && YukiHook.Status.isModuleActive && ConfigData.isShowProjectPromotion) afterStartup {
-            ProjectPromote.show(activity = this, ModuleVersion.toString())
-        }
         // 显示开发者提示
         if (ConfigData.isShowDeveloperNotice) afterStartup {
             showDialog {
@@ -269,7 +264,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             button.isEnabled = isAvailable
             if (isAvailable) button.bind(field.preference)
         }
-        configBinding.showProjectPromotionSwitch.bind(ConfigData.SHOW_PROJECT_PROMOTION)
     }
 
     /** 初始化按钮的点击事件，它们不依赖模块是否激活 */
